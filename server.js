@@ -6,7 +6,8 @@ const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '32kb' }));
-app.use(express.static(__dirname));
+app.get('/styles.css', (_req, res) => res.sendFile(path.join(__dirname, 'styles.css')));
+app.get('/app.js', (_req, res) => res.type('application/javascript').sendFile(path.join(__dirname, 'app.js')));
 
 const rateCounts = new Map();
 function rateLimit(req, res, next) {
