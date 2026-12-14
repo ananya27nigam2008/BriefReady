@@ -36,7 +36,7 @@ function render(data,input,ai=false){
  const cards=found.map(x=>'<article class="finding"><div class="finding-top"><span>'+escapeHtml(x.name)+'</span><span class="pill '+(x.status==='Missing'?'missing':x.status==='Unclear'?'unclear':'')+'">'+escapeHtml(x.status)+'</span></div><p>'+escapeHtml(x.evidence)+'</p></article>');
  if(data.requirements&&missing.length)cards.push(...missing.map(x=>'<article class="finding"><div class="finding-top"><span>'+escapeHtml(x)+'</span><span class="pill missing">Missing</span></div><p>This information was not found in the request and needs client confirmation.</p></article>'));
  if(vague.length)cards.push('<article class="finding"><div class="finding-top"><span>Vague wording</span><span class="pill unclear">Clarify</span></div><p>'+vague.map(escapeHtml).join(', ')+'</p></article>');
- if(conflicts.length)cards.push(...conflicts.map(x=>'<article class="finding"><div class="finding-top"><span>Potential conflict</span><span class="pill missing">'+escapeHtml(x.risk||'review')+'</span></div><p>'+escapeHtml(x.issue)+'</p></article>'));
+ if(conflicts.length)cards.push(...conflicts.map(x=>'<article class="finding"><div class="finding-top"><span>Potential conflict</span><span class="pill missing">'+escapeHtml(x.risk||'review')+'</span></div><p>'+escapeHtml(x.issue)+'</p><p>'+escapeHtml(x.evidence||'')+'</p><p>Next step: '+escapeHtml(x.suggestion||'Clarify with the client.')+'</p></article>'));
  if(data.dependencies?.length)cards.push('<article class="finding"><b>Dependencies to confirm</b><p>'+data.dependencies.map(escapeHtml).join(' · ')+'</p></article>');
  $('findings').className='findings';$('findings').innerHTML=cards.join('')||'<p>No findings returned. Review the brief manually.</p>';
  const risks=data.risks||[];
