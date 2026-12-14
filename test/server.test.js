@@ -12,6 +12,15 @@ test('server contains input validation, bounded requests and private AI configur
   assert.match(source, /rateLimit/);
 });
 
+test('browser code renders conflicts, dependencies and scope risks before updating findings', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(source, /conflicts\.forEach/);
+  assert.match(source, /dependencies\.forEach/);
+  assert.match(source, /risks\.forEach/);
+  assert.match(source, /Previous results have been cleared|Previous results are cleared/);
+  assert.match(source, /read-only shared brief snapshot/);
+});
+
 test('browser bundle does not contain a hard-coded Gemini key', () => {
   for (const file of ['app.js', 'index.html']) {
     const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
