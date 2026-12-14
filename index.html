@@ -1,28 +1,11 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BriefReady turns project requests into clear, actionable briefs.">
-  <title>BriefReady — Turn requests into clear briefs</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">B</span> BriefReady</a><span class="tag">Clear scope. Confident starts.</span></header>
-  <main class="shell">
-    <section class="intro"><p class="eyebrow">PROJECT CLARITY WORKSPACE</p><h1>Turn a rough request into a <em>ready-to-use brief.</em></h1><p class="sub">Separate what is confirmed from what still needs a conversation. Never present an assumption as a confirmed requirement.</p></section>
-    <section class="workspace">
-      <div class="panel input-panel"><div class="panel-head"><div><p class="eyebrow">STEP 01</p><h2>Paste the project request</h2></div><button class="text-button" id="sampleBtn" type="button">Load sample</button></div>
-        <label for="requestInput">Client request</label><textarea id="requestInput" placeholder="Example: We need a responsive website for our bakery by the end of March. Our budget is around ₹50,000..."></textarea>
-        <div class="actions"><span class="hint">Paste as much detail as you have.</span><button class="primary" id="analyzeBtn" type="button">Analyse request <span>→</span></button></div>
-      </div>
-      <div class="panel results-panel"><div class="panel-head"><div><p class="eyebrow">STEP 02</p><h2>Requirement snapshot</h2></div><span class="status" id="status">Waiting for input</span></div>
-        <div class="stats"><div><strong id="confirmedCount">0</strong><span>Confirmed</span></div><div><strong id="unclearCount">0</strong><span>Unclear</span></div><div><strong id="missingCount">0</strong><span>Missing</span></div></div>
-        <div id="findings" class="findings empty">Your analysis will appear here. Add a request and select <b>Analyse request</b>.</div>
-      </div>
-    </section>
-    <section class="panel output-panel"><div class="panel-head"><div><p class="eyebrow">STEP 03</p><h2>Your working brief</h2></div><div class="output-actions"><button class="secondary" id="copyBtn" type="button">Copy</button><button class="secondary" id="downloadBtn" type="button">Download .txt</button></div></div>
-      <div class="brief-grid"><div><label for="briefOutput">Editable project brief</label><textarea id="briefOutput" class="brief-output" placeholder="Your structured brief will be generated here..." ></textarea></div><div><h3>Questions to ask the client</h3><ul id="questions" class="question-list"><li>Analyse a request to generate clarification questions.</li></ul></div></div>
-    </section>
-    <footer>BriefReady · Prototype · Rule-based analysis, no external AI service connected.</footer>
-  </main><script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BriefReady turns rough project requests into clearer, evidence-grounded project briefs.">
+<title>BriefReady — Clear scope. Confident starts.</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">B</span> BriefReady</a><span class="tag">Clear scope. Confident starts.</span></header>
+<main class="shell"><section class="intro"><p class="eyebrow">PROJECT CLARITY WORKSPACE</p><h1>Turn a rough request into a <em>ready-to-use brief.</em></h1><p class="sub">Separate stated requirements from gaps, vague language and possible conflicts. Never present an assumption as a confirmed requirement.</p></section>
+<section class="workspace"><div class="panel input-panel"><div class="panel-head"><div><p class="eyebrow">STEP 01</p><h2>Paste the project request</h2></div><button class="text-button" id="sampleBtn" type="button">Load sample</button></div><label for="requestInput">Client request</label><textarea id="requestInput" maxlength="12000" placeholder="Paste a client's project request here…"></textarea><div class="actions"><span class="hint">Up to 12,000 characters.</span><button class="primary" id="analyzeBtn" type="button">Analyse request <span>→</span></button></div></div>
+<div class="panel results-panel"><div class="panel-head"><div><p class="eyebrow">STEP 02</p><h2>Requirement snapshot</h2></div><span class="status" id="status">Waiting for input</span></div><div class="stats"><div><strong id="confirmedCount">0</strong><span>Stated</span></div><div><strong id="unclearCount">0</strong><span>Unclear</span></div><div><strong id="missingCount">0</strong><span>Missing</span></div></div><div id="findings" class="findings empty">Your analysis will appear here. Add a request and select Analyse request.</div></div></section>
+<section class="panel output-panel"><div class="panel-head"><div><p class="eyebrow">STEP 03</p><h2>Your working brief</h2></div><div class="output-actions"><button class="secondary" id="copyBtn" type="button">Copy</button><button class="secondary" id="downloadBtn" type="button">Download .txt</button><button class="secondary" id="pdfBtn" type="button">Export PDF</button></div></div>
+<div class="brief-grid"><div><label for="briefOutput">Editable project brief</label><textarea id="briefOutput" class="brief-output" placeholder="Your structured brief will appear here…"></textarea><div class="collab-actions"><button class="secondary" id="shareBtn" type="button">Create share link</button><button class="secondary" id="approveBtn" type="button">Record approval</button></div><p id="approvalState" class="hint">Approval status: Pending review. Approval is recorded locally in this browser.</p></div><div><h3>Questions to ask the client</h3><ul id="questions" class="question-list"><li>Analyse a request to generate clarification questions.</li></ul><h3 class="history-title">Local version history</h3><div id="versions" class="versions"><p>Analysed briefs will appear here.</p></div></div></div></section>
+<footer>BriefReady · AI analysis when server key is configured · Rule-based fallback available. Review all results with the client.</footer></main><script src="app.js"></script></body></html>
