@@ -71,6 +71,6 @@ $('copyBtn').addEventListener('click',async()=>{const t=$('briefOutput').value;i
 $('downloadBtn').addEventListener('click',()=>{const t=$('briefOutput').value;if(!t)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='BriefReady-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 $('shareBtn')?.addEventListener('click',shareBrief);
 $('pdfBtn')?.addEventListener('click',()=>window.print());
-$('approveBtn')?.addEventListener('click',()=>{if(!$('briefOutput').value.trim()){alert('Create a brief first.');return;}const feedback=prompt('Optional client feedback before approval:','');if(feedback===null)return;$('approvalState').textContent='Approved in this browser · '+new Date().toLocaleString()+(feedback?' · Feedback: '+feedback:'');});
+function restoreApproval(){try{const a=JSON.parse(localStorage.getItem('briefready_approval')||'null');if(a)$('approvalState').textContent=a.status+' · '+new Date(a.at).toLocaleString()+(a.feedback?' · Feedback: '+a.feedback:'');}catch{}}\n$('approveBtn')?.addEventListener('click',()=>{if(!$('briefOutput').value.trim()){alert('Create a brief first.');return;}const feedback=prompt('Optional client feedback before approval:','');if(feedback===null)return;const a={status:'Approved in this browser',at:new Date().toISOString(),feedback};try{localStorage.setItem('briefready_approval',JSON.stringify(a));}catch{}restoreApproval();});
 $('requestInput').addEventListener('input',()=>{if($('requestInput').value.trim()==='')$('status').textContent='Waiting for input';});
-renderVersions();loadShared();
+renderVersions();restoreApproval();loadShared();
