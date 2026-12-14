@@ -1,42 +1,35 @@
 # BriefReady
 
-BriefReady helps a team turn an unstructured client request into a reviewable project brief. It keeps stated evidence separate from unknowns and flags possible scope risks.
+BriefReady turns a client's rough project request into an evidence-grounded working brief. It separates what the client explicitly said from ambiguity, missing information, potential contradictions and scope risks.
 
 ## Run locally
-
 1. Install Node.js 18 or newer.
 2. Clone this repository.
-3. In the project folder run `npm install`.
-4. Set the environment variable `GEMINI_API_KEY` in your hosting provider or local environment (never commit it).
+3. Run `npm install`.
+4. Set `GEMINI_API_KEY` as a private environment variable (never commit it).
 5. Run `npm start` and open `http://localhost:3000`.
 
-Without a Gemini key, the app uses its labelled rule-based fallback. The key is read only by the server; it is never sent to the browser.
+Without a key, the app uses its clearly labelled deterministic rule-based fallback.
 
-## Working features
-
-- Paste a request or load a sample.
-- Server-side Gemini 2.5 Flash analysis when `GEMINI_API_KEY` is configured.
-- Rule-based fallback when AI is not configured or unavailable.
-- Evidence-backed requirement extraction, missing details and clarification questions.
-- Basic heuristic scope-conflict flags and AI-generated dependencies/risks when AI is available.
-- Editable brief, copy and text download.
-- Browser print-to-PDF export.
-- Shareable read-only snapshot link encoded in the URL.
+## Working capabilities
+- Paste a request or load the built-in bakery sample.
+- Context-aware Gemini analysis through a server-side API endpoint.
+- Evidence-backed extraction of stated and unclear requirements.
+- Missing information and client clarification questions.
+- Potential conflict, dependency and scope-risk identification.
+- Editable project brief, copy, text download and browser print-to-PDF.
+- Shareable read-only snapshot link.
 - Local browser version history and local approval/feedback note.
-- Responsive interface, empty-input handling and request length validation.
+- Responsive interface, empty-input handling, request length validation, API timeout and basic rate limiting.
 
 ## Architecture
+The Express server serves the static HTML, CSS and browser JavaScript. The browser sends a request to `POST /api/analyze`. The server calls Gemini 2.5 Flash using the private `GEMINI_API_KEY` environment variable and returns structured JSON. The key is never included in browser code. If the key is absent or the AI endpoint fails, the browser runs a labelled rule-based fallback. `GET /api/health` reports whether the server has a key configured without exposing it.
 
-The browser serves static HTML, CSS and JavaScript from the Express server. The browser sends a project request to `POST /api/analyze`. The Express backend calls the Gemini API using the private `GEMINI_API_KEY` environment variable and returns structured JSON. The key is not embedded in client code. If no key is configured, the UI falls back to deterministic rule checks and labels that mode honestly.
-
-## Collaboration limitations
-
-Share links contain a read-only snapshot in the URL; they do not sync edits between users. Version history and approval notes are stored in the current browser's localStorage, not a shared database or legally binding signature. PDF export uses the browser's Print / Save as PDF function. These are lightweight prototype workflows, not multi-user real-time collaboration.
+## Collaboration boundaries
+Share links encode a read-only snapshot in the URL; they do not synchronise edits between users. Version history and approval notes are stored in the current browser's localStorage, not a shared database. Approval is a local prototype record, not a verified signature or a multi-user approval workflow. PDF export uses the browser's Print / Save as PDF.
 
 ## Testing
-
-Manual checks: empty request; sample request; repeat analysis; edit request; rule-based fallback; text copy/download; share link snapshot; restore local version; print preview; mobile-width layout. The Gemini path requires a valid server-side key and a successful outbound API call. Automated test coverage and cross-account collaboration testing are not included yet.
+Run `npm test` for the lightweight server/security source checks. Manually verify empty input, the sample request, repeat analysis, fallback mode, AI mode with a valid server key, text copy/download, share link, local version restore, print preview and mobile layout. Real AI integration requires a valid private key and successful outbound API access. Cross-account collaboration and formal user testing are not included.
 
 ## Security
-
-Never put the Gemini key in `app.js`, HTML, GitHub, or a public URL. Configure it only as a private server environment variable. Do not commit `.env`.
+Never put the Gemini key in `app.js`, HTML, GitHub or a public URL. Configure it only in the hosting provider's private service variables. Do not commit `.env`.
