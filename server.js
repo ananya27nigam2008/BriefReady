@@ -69,15 +69,27 @@ ${request}`;
   const timeout = setTimeout(() => controller.abort(), 25_000);
   try {
     const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent?key=' + encodeURIComponent(process.env.GEMINI_API_KEY);
-    const response = await fetch(endpoint, {
-      method: 'POST', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema }
-      })
+    const requestBody = JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema }
     });
-    const payload = await response.json().catch(() => ({}));
+    let response;
+    let payload = {};
+    // Retry temporary Gemini capacity/rate-limit errors before falling back.
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      response = await fetch(endpoint, {
+        method: 'POST', signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: requestBody
+      });
+      payload = await response.json().catch(() => ({}));
+      if (response.ok || ![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) break;
+      const retryAfter = Number(response.headers.get('retry-after'));
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 6000)
+        : 1200 * (attempt + 1);
+      await new Promise(resolve => setTimeout(resolve, waitMs));
+    }
     if (!response.ok) {
       console.error('Gemini API returned', response.status, payload?.error?.message || 'unknown error');
       return res.status(502).json({ error: 'The AI service could not complete this analysis. Try again or use rule-based mode.' });
